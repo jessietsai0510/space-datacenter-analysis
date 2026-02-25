@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>太空數據中心投資分析 | Mobile View</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #FFFFFF;
+            color: #1A1A1A;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        
+        .mobile-container {
+            max-width: 100%;
+            padding: 16px;
+            padding-bottom: 80px;
+        }
+        
+        /* Header - Stacked for mobile */
+        .header {
+            border-bottom: 2px solid #1A3A6B;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1A3A6B;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-size: 11px;
+            color: #777;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .conclusion-badge {
+            background: #1A3A6B;
+            color: white;
+            padding: 12px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            text-align: center;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .conclusion-badge .risk-level {
+            display: block;
+            font-size: 16px;
+            margin-top: 4px;
+            color: #D4920B;
+        }
+        
+        /* Executive Summary - Card style */
+        .exec-summary {
+            background: #F8F9FA;
+            border-left: 4px solid #1A3A6B;
+            padding: 16px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #444;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .exec-summary strong {
+            color: #1A1A1A;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .highlight {
+            background: rgba(26, 58, 107, 0.1);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .warning-text {
+            color: #C9363C;
+            font-weight: 700;
+        }
+        
+        /* Section Headers */
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid #F0F0F0;
+        }
+        
+        .section-header {
+            background: #1A3A6B;
+            color: white;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 4px;
+            min-width: 28px;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .section-content {
+            padding: 16px;
+        }
+        
+        /* Table - Horizontal scroll */
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 0 -16px;
+            padding: 0 16px;
+        }
+        
+        .data-table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+        
+        .data-table th {
+            background: #1A3A6B;
+            color: white;
+            padding: 12px 10px;
+            text-align: left;
+            font-weight: 600;
+            border: 0.5px solid #1A3A6B;
+            white-space: nowrap;
+        }
+        
+        .data-table td {
+            padding: 12px 10px;
+            border: 0.5px solid #E0E0E0;
+            color: #444;
+            vertical-align: top;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background: #FAFAFA;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        
+        .badge-red {
+            background: #FDE8E8;
+            color: #C9363C;
+        }
+        
+        .badge-amber {
+            background: #FDF3E0;
+            color: #D4920B;
+        }
+        
+        .badge-green {
+            background: #E8F5E9;
+            color: #2A7D4F;
+        }
+        
+        /* Charts - Simplified for mobile */
+        .chart-container {
+            background: #FAFAFA;
+            padding: 20px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .chart-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1A1A1A;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .cost-comparison {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .cost-item {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #EEE;
+        }
+        
+        .cost-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1A1A1A;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        
+        .cost-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 20px;
+            height: 120px;
+        }
+        
+        .cost-bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .cost-bar {
+            width: 60px;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 8px;
+        }
+        
+        .cost-bar-terrestrial {
+            background: #777;
+        }
+        
+        .cost-bar-orbital {
+            background: #1A3A6B;
+        }
+        
+        .cost-bar-value {
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .cost-bar-label {
+            font-size: 11px;
+            color: #666;
+            text-align: center;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 16px;
+            font-size: 12px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+        
+        /* Market size card */
+        .market-card {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #EEE;
+        }
+        
+        .market-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .market-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1A1A1A;
+        }
+        
+        .market-cagr {
+            font-size: 12px;
+            color: #2A7D4F;
+            font-weight: 700;
+            background: #E8F5E9;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        
+        .market-timeline {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .market-point {
+            flex: 1;
+        }
+        
+        .market-year {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 4px;
+        }
+        
+        .market-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1A3A6B;
+        }
+        
+        .market-arrow {
+            color: #D4920B;
+            font-size: 20px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #EEE;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #D4920B, #2A7D4F);
+            border-radius: 4px;
+        }
+        
+        /* Matrix - Simplified 2x2 grid */
+        .matrix-container {
+            background: #FAFAFA;
+            padding: 16px;
+            border-radius: 8px;
+        }
+        
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .matrix-quadrant {
+            padding: 16px 12px;
+            border-radius: 8px;
+            text-align: center;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .mq-watch {
+            background: rgba(212, 146, 11, 0.15);
+            border: 2px solid rgba(212, 146, 11, 0.3);
+        }
+        
+        .mq-strategic {
+            background: rgba(26, 58, 107, 0.15);
+            border: 2px solid rgba(26, 58, 107, 0.3);
+        }
+        
+        .mq-avoid {
+            background: rgba(201, 54, 60, 0.15);
+            border: 2px solid rgba(201, 54, 60, 0.3);
+        }
+        
+        .mq-opportunity {
+            background: rgba(42, 125, 79, 0.15);
+            border: 2px solid rgba(42, 125, 79, 0.3);
+        }
+        
+        .mq-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        
+        .mq-desc {
+            font-size: 11px;
+            color: #555;
+            line-height: 1.4;
+        }
+        
+        .current-position {
+            margin-top: 16px;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            border: 2px dashed #D4920B;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #D4920B;
+        }
+        
+        /* Metric Cards */
+        .metric-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .metric-card {
+            background: white;
+            border: 1px solid #EEE;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .metric-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1A1A1A;
+        }
+        
+        .metric-value {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .metric-value.red { color: #C9363C; }
+        .metric-value.amber { color: #D4920B; }
+        
+        .metric-bar {
+            height: 8px;
+            background: #EEE;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .metric-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s;
+        }
+        
+        .fill-red { background: #C9363C; }
+        .fill-amber { background: #D4920B; }
+        
+        .metric-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 11px;
+            color: #777;
+        }
+        
+        /* Risk List */
+        .risk-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .risk-item {
+            background: #FEF2F2;
+            border-left: 4px solid #C9363C;
+            padding: 14px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .risk-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #C9363C;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .risk-title::before {
+            content: "⚠";
+        }
+        
+        .risk-desc {
+            font-size: 13px;
+            color: #444;
+            line-height: 1.5;
+        }
+        
+        /* Timeline */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .timeline-item {
+            background: #F8F9FA;
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid #D4920B;
+        }
+        
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-phase {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1A1A1A;
+        }
+        
+        .timeline-date {
+            font-size: 11px;
+            color: #777;
+            background: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        
+        .timeline-content {
+            font-size: 13px;
+            color: #444;
+            line-height: 1.6;
+        }
+        
+        .timeline-content li {
+            margin-bottom: 6px;
+            list-style: none;
+            position: relative;
+            padding-left: 16px;
+        }
+        
+        .timeline-content li::before {
+            content: "•";
+            color: #D4920B;
+            font-weight: 700;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Action Items */
+        .action-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .action-item {
+            background: #E8F5E9;
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        
+        .action-num {
+            background: #2A7D4F;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .action-content {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #1A1A1A;
+        }
+        
+        .action-content strong {
+            color: #2A7D4F;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 32px;
+            padding: 20px 16px;
+            background: #F8F9FA;
+            border-radius: 12px;
+            font-size: 11px;
+            color: #777;
+            line-height: 1.6;
+        }
+        
+        .footer strong {
+            color: #1A1A1A;
+        }
+        
+        .footer-divider {
+            height: 1px;
+            background: #DDD;
+            margin: 16px 0;
+        }
+        
+        .footer-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        /* Touch friendly improvements */
+        @media (hover: none) {
+            .cost-bar:active {
+                opacity: 0.8;
+            }
+            
+            .action-item:active {
+                transform: scale(0.98);
+                transition: transform 0.1s;
+            }
+        }
+        
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #0a0a0a;
+                color: #e0e0e0;
+            }
+            
+            .section-card {
+                background: #1a1a1a;
+                border-color: #333;
+            }
+            
+            .exec-summary {
+                background: #1a1a1a;
+                color: #ccc;
+            }
+            
+            .chart-container, .matrix-container {
+                background: #1a1a1a;
+            }
+            
+            .cost-item, .market-card, .metric-card {
+                background: #0a0a0a;
+                border-color: #333;
+            }
+            
+            .timeline-item {
+                background: #1a1a1a;
+            }
+            
+            .footer {
+                background: #1a1a1a;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="main-title">算力荒下的另類基建：太空數據中心投資分析</h1>
+            <div class="subtitle">Orbital Data Centers: Investment Feasibility & Risk Analysis</div>
+            <div class="conclusion-badge">
+                策略建議方向
+                <span class="risk-level">高風險 / 選擇性觀望</span>
+            </div>
+        </div>
+        
+        <!-- Executive Summary -->
+        <div class="exec-summary">
+            <strong>Executive Summary | 核心洞見</strong>
+            儘管太空數據中心具備24/7太陽能供電與自然輻射冷卻優勢，但當前發射成本（$2,500/kg）使TCO較地面設施高出<span class="warning-text">3-5倍</span>。市場預計從2029年的<span class="highlight">$17.8億</span>成長至2035年的<span class="highlight">$390億</span>（CAGR 67.4%），但應視為<span class="highlight">2030年代後期的選擇權</span>，而非近期現金流資產。關鍵轉折點取決於Starship能否實現$200/kg發射成本。
+        </div>
+        
+        <!-- Section A: Comparison Table -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-label">A</span>
+                <span class="section-title">投資參數對照表</span>
+            </div>
+            <div class="section-content">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>評估維度</th>
+                                <th>地面數據中心</th>
+                                <th>太空數據中心</th>
+                                <th>風險</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>資本支出</strong><br><span style="font-size:11px;color:#777">每MW建置</span></td>
+                                <td>$10-20M</td>
+                                <td>$50-100M <span style="color:#C9363C;font-size:10px">(現行)</span><br>$20M <span style="color:#2A7D4F;font-size:10px">(目標)</span></td>
+                                <td><span class="badge badge-red">高</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>能源成本</strong><br><span style="font-size:11px;color:#777">年度/kW</span></td>
+                                <td>$570-3,000</td>
+                                <td>$14,700 <span style="font-size:10px">(攤提後)</span></td>
+                                <td><span class="badge badge-amber">中</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>冷卻效率</strong><br><span style="font-size:11px;color:#777">PUE</span></td>
+                                <td>1.2-1.5</td>
+                                <td>~1.0 <span style="color:#2A7D4F;font-size:10px">(輻射冷卻)</span></td>
+                                <td><span class="badge badge-green">低</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>硬體壽命</strong></td>
+                                <td>5-7年</td>
+                                <td>3-5年 <span style="color:#C9363C;font-size:10px">(輻射劣化)</span></td>
+                                <td><span class="badge badge-red">高</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>通訊延遲</strong></td>
+                                <td>< 1ms</td>
+                                <td>20-100ms <span style="font-size:10px">(LEO)</span></td>
+                                <td><span class="badge badge-amber">中</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>法規風險</strong></td>
+                                <td>成熟</td>
+                                <td>未定義 <span style="color:#C9363C;font-size:10px">(碎片/頻譜)</span></td>
+                                <td><span class="badge badge-red">高</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section B: Charts -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-label">B</span>
+                <span class="section-title">成本結構與市場規模</span>
+            </div>
+            <div class="section-content">
+                <!-- Cost Comparison -->
+                <div class="chart-container">
+                    <div class="chart-title">每MW總體擁有成本比較 (10年期)</div>
+                    <div class="cost-comparison">
+                        <div class="cost-item">
+                            <div class="cost-label">現行技術</div>
+                            <div class="cost-bars">
+                                <div class="cost-bar-group">
+                                    <div class="cost-bar cost-bar-terrestrial" style="height: 40px;">
+                                        <span class="cost-bar-value">$15M</span>
+                                    </div>
+                                    <span class="cost-bar-label">地面</span>
+                                </div>
+                                <div class="cost-bar-group">
+                                    <div class="cost-bar cost-bar-orbital" style="height: 120px; opacity: 0.4;">
+                                        <span class="cost-bar-value">$85M</span>
+                                    </div>
+                                    <span class="cost-bar-label">太空</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="cost-item">
+                            <div class="cost-label">Starship樂觀情境</div>
+                            <div class="cost-bars">
+                                <div class="cost-bar-group">
+                                    <div class="cost-bar cost-bar-terrestrial" style="height: 45px;">
+                                        <span class="cost-bar-value">$18M</span>
+                                    </div>
+                                    <span class="cost-bar-label">地面</span>
+                                </div>
+                                <div class="cost-bar-group">
+                                    <div class="cost-bar cost-bar-orbital" style="height: 100px;">
+                                        <span class="cost-bar-value">$42M</span>
+                                    </div>
+                                    <span class="cost-bar-label">太空</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="cost-item">
+                            <div class="cost-label">長期均衡 (2035+)</div>
+                            <div class="cost-bars">
+                                <div class="cost-bar-group">
+                                    <div class="cost-bar cost-bar-terrestrial" style="height: 50px;">
+                                        <span class="cost-bar-value">$20M</span>
+                                    </div>
+                                    <span class="cost-bar-label">地面</span>
+                                </div>
+                                <div class="cost-bar-group">
+                                    <div class="cost-bar cost-bar-orbital" style="height: 55px;">
+                                        <span class="cost-bar-value" style="color: #2A7D4F;">$22M</span>
+                                    </div>
+                                    <span class="cost-bar-label">太空</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background:#777;"></div>
+                            <span>地面設施</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background:#1A3A6B;"></div>
+                            <span>太空設施</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Market Size -->
+                <div class="market-card" style="margin-top: 16px;">
+                    <div class="market-header">
+                        <span class="market-title">市場規模預測</span>
+                        <span class="market-cagr">CAGR 67.4%</span>
+                    </div>
+                    <div class="market-timeline">
+                        <div class="market-point">
+                            <div class="market-year">2029E</div>
+                            <div class="market-value">$1.8B</div>
+                        </div>
+                        <div class="market-arrow">→</div>
+                        <div class="market-point">
+                            <div class="market-year">2035E</div>
+                            <div class="market-value" style="color: #2A7D4F;">$39.1B</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section C: Framework & Metrics -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-label">C</span>
+                <span class="section-title">策略定位與風險指標</span>
+            </div>
+            <div class="section-content">
+                <!-- Matrix -->
+                <div class="matrix-container">
+                    <div class="chart-title">技術成熟度 × 商業可行性矩陣</div>
+                    <div class="matrix-grid">
+                        <div class="matrix-quadrant mq-watch">
+                            <div class="mq-title" style="color: #D4920B;">觀望區 Watch</div>
+                            <div class="mq-desc">概念驗證階段<br>高風險投資<br>政府/國防需求</div>
+                        </div>
+                        <div class="matrix-quadrant mq-strategic">
+                            <div class="mq-title" style="color: #1A3A6B;">戰略佈局 Strategic</div>
+                            <div class="mq-desc">技術成熟後進入<br>規模化部署<br>長期選擇權價值</div>
+                        </div>
+                        <div class="matrix-quadrant mq-avoid">
+                            <div class="mq-title" style="color: #C9363C;">規避區 Avoid</div>
+                            <div class="mq-desc">技術不成熟<br>商業模式未驗證<br>過早投資風險</div>
+                        </div>
+                        <div class="matrix-quadrant mq-opportunity">
+                            <div class="mq-title" style="color: #2A7D4F;">機會區 Opportunity</div>
+                            <div class="mq-desc">利基市場<br>特定應用場景<br>邊緣運算需求</div>
+                        </div>
+                    </div>
+                    <div class="current-position">
+                        當前位置：觀望區 (2026) → 目標：戰略佈局區 (2035)
+                    </div>
+                </div>
+                
+                <!-- KRIs -->
+                <div style="margin-top: 24px;">
+                    <div style="font-size: 14px; font-weight: 700; color: #1A1A1A; margin-bottom: 16px;">關鍵風險指標 (KRIs)</div>
+                    <div class="metric-list">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-name">發射成本達標率</span>
+                                <span class="metric-value red">18%</span>
+                            </div>
+                            <div class="metric-bar">
+                                <div class="metric-fill fill-red" style="width: 18%;"></div>
+                            </div>
+                            <div class="metric-labels">
+                                <span>現行 $2,500/kg</span>
+                                <span>目標 $200/kg</span>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-name">輻射硬化GPU進展</span>
+                                <span class="metric-value amber">35%</span>
+                            </div>
+                            <div class="metric-bar">
+                                <div class="metric-fill fill-amber" style="width: 35%;"></div>
+                            </div>
+                            <div class="metric-labels">
+                                <span>H100測試中</span>
+                                <span>商用量產就緒</span>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-name">監管框架明確度</span>
+                                <span class="metric-value red">15%</span>
+                            </div>
+                            <div class="metric-bar">
+                                <div class="metric-fill fill-red" style="width: 15%;"></div>
+                            </div>
+                            <div class="metric-labels">
+                                <span>無專法</span>
+                                <span>國際標準確立</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section D: Risks -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-label">D</span>
+                <span class="section-title">關鍵風險與脆弱點</span>
+            </div>
+            <div class="section-content">
+                <ul class="risk-list">
+                    <li class="risk-item">
+                        <div class="risk-title">技術風險</div>
+                        <div class="risk-desc">輻射導致的單粒子翻轉(SEU)與晶片劣化，使故障率較地面高5-10倍</div>
+                    </li>
+                    <li class="risk-item">
+                        <div class="risk-title">成本風險</div>
+                        <div class="risk-desc">若Starship未能達成$200/kg目標，經濟性將永遠無法與地面競爭</div>
+                    </li>
+                    <li class="risk-item">
+                        <div class="risk-title">營運風險</div>
+                        <div class="risk-desc">無法進行硬體維護，故障設備成為「擱淺資產」，需3-5年完整汰換</div>
+                    </li>
+                    <li class="risk-item">
+                        <div class="risk-title">監管風險</div>
+                        <div class="risk-desc">太空碎片管理與頻譜分配缺乏國際統一標準，百萬級衛星星座引發軌道擁擠</div>
+                    </li>
+                    <li class="risk-item">
+                        <div class="risk-title">市場風險</div>
+                        <div class="risk-desc">地面數據中心能效持續改善，可能壓縮太空設施的競爭優勢窗口</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Section E: Triggers -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-label">E</span>
+                <span class="section-title">觸發條件與前瞻情境</span>
+            </div>
+            <div class="section-content">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span class="timeline-phase">短期觸發</span>
+                            <span class="timeline-date">2025-2027</span>
+                        </div>
+                        <ul class="timeline-content">
+                            <li>Starcloud-1/2 示範衛星發射結果</li>
+                            <li>Google Project Suncatcher 原型驗證</li>
+                            <li>Starship 首次商業發射成本揭露</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span class="timeline-phase">中期轉折</span>
+                            <span class="timeline-date">2028-2030</span>
+                        </div>
+                        <ul class="timeline-content">
+                            <li>發射成本跌破 $500/kg</li>
+                            <li>輻射硬化GPU商業化量產</li>
+                            <li>美國/歐盟太空數據中心監管框架立法</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span class="timeline-phase">長期均衡</span>
+                            <span class="timeline-date">2030+</span>
+                        </div>
+                        <ul class="timeline-content">
+                            <li>規模化部署達5GW (Starcloud目標)</li>
+                            <li>太空運算成本與地面達成平價</li>
+                            <li>地月經濟圈數據骨幹網成形</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section F: Actions -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-label">F</span>
+                <span class="section-title">策略建議與行動方案</span>
+            </div>
+            <div class="section-content">
+                <div class="action-list">
+                    <div class="action-item">
+                        <div class="action-num">1</div>
+                        <div class="action-content">
+                            <strong>選擇性參與策略</strong>
+                            現階段僅建議以有限資金（<總投資組合2%）參與早期創投輪次，聚焦Starcloud、Axiom Space等已獲In-Q-Tel/Andreessen Horowitz背書的標的
+                        </div>
+                    </div>
+                    
+                    <div class="action-item">
+                        <div class="action-num">2</div>
+                        <div class="action-content">
+                            <strong>技術選擇權佈局</strong>
+                            與SpaceX、Blue Origin簽訂長期發射服務協議(LSA)，鎖定未來5年發射配額，對沖發射成本波動風險
+                        </div>
+                    </div>
+                    
+                    <div class="action-item">
+                        <div class="action-num">3</div>
+                        <div class="action-content">
+                            <strong>利基市場卡位</strong>
+                            優先佈局國防/情報應用（已驗證需求）與地球觀測邊緣運算（降低下行頻寬成本），避開通用雲端運算紅海市場
+                        </div>
+                    </div>
+                    
+                    <div class="action-item">
+                        <div class="action-num">4</div>
+                        <div class="action-content">
+                            <strong>風險對沖機制</strong>
+                            建立與地面數據中心運營商（如Equinix、Digital Realty）的互換協議，確保太空設施故障時的運算冗餘
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <strong>免責聲明 Disclaimer</strong><br>
+            本文件僅供內部策略參考，不構成投資建議。所有市場預測與財務數據均基於公開資料與產業假設，實際結果可能因技術突破、監管變化或總體經濟因素而顯著差異。太空基礎設施投資具高度投機性，投資人應審慎評估風險承受能力。
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-meta">
+                <div>資料來源：BIS Research, TechCrunch, Project Suncatcher, Starcloud</div>
+                <div>分析日期：2026年2月25日</div>
+                <div>機密等級：內部使用</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
